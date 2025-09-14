@@ -1,0 +1,73 @@
+:root {
+    --white-color: #fff;
+    --text-color: #333;
+    --theme-color: rgb(195, 174, 253);
+    --text--color-hover:rgb(114, 73, 215);
+    --light--grey-color: #e9e9e9;
+    --cost--color: #ee4266;
+}
+
+* {
+    box-sizing: inherit;    
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 62.5%;
+    line-height: 1.6rem;
+    box-sizing: border-box;
+    background-color: rgb(250, 250, 250);
+}
+
+.grid {
+    width: 1200px;
+    max-width: 100%;     
+    margin: 0 auto;    
+}
+
+.grid__full-width {
+    width: 100%;
+}
+
+/* nằm trên cùng hàng ngang */
+.grid__row {
+    display: flex;
+    flex-wrap: wrap;    /* bị đẩy xuống hàng khi phần con vượt quá chiều dài*/
+}
+.grid__1 {
+    width: 55%;
+    margin: 15px auto;
+    text-align: center;
+}
+.grid__3 {
+    width: 33.333%;
+    padding: 10px 0;
+    display: block;
+}
+.grid__2 {
+    width: 50%;
+    padding: 10px 0;
+    display: block;
+    margin: 0 auto; 
+}
+.grid__4 {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    margin: 3rem 0;
+}
+ul li{
+    text-decoration: none;
+}
+
+a {
+    text-decoration: none;   
+}
+
+h2 {
+    font-size: 37px;
+    padding: 17px;
+    text-align: center;
+    color: palevioletred;
+}

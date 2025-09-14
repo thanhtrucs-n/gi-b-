@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BBang House – Cung cấp bánh</title>
+    <link rel="stylesheet" href="./assets/css/product-list.css" />
+    <link rel="stylesheet" href="/assets/css/index.css" />
+    <link rel="stylesheet" href="/assets/base/base.css" />
+    <link rel="stylesheet" href="./assets/font/fontawesome-free-6.6.0-web/css/all.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="product-list">
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+      <div class="nav">
+        <ul>
+          <li>
+            <a href="index.html">
+              <img
+                style="width: 117px; border-radius: 50%"
+                src="img/logo.png"
+                alt="logo"
+              />
+            </a>
+          </li>
+          <li>
+            <a href="">MENU</a>
+            <div class="menu">
+              <ul style="display: block">
+                <li>
+                  <a href=""
+                    >Cupcake vị vanilla kem bơ (Vanilla Buttercream Cupcake)</a
+                  >
+                </li>
+                <li>
+                  <a href="">Bánh brownie socola (Fudgy Chocolate Brownie)</a>
+                </li>
+                <li><a href="">Tart trái cây (Fruit Tart)</a></li>
+                <li><a href=""> Cheesecake nướng (Baked Cheesecake)</a></li>
+                <li><a href="">Gâteau trà xanh (Matcha Layer Cake)</a></li>
+                <li><a href="">Bánh Kem Hàn Quốc</a></li>
+                <li><a href="">Bánh Kem Mini</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li><a href="#">GIỚI THIỆU</a></li>
+          <li><a href="#">BLOG</a></li>
+          <li><a href="#">LIÊN HỆ</a></li>
+          <li><a href="#">BÁNH MẶN - NGỌT</a></li>
+          <li>
+            <button id="header-login-btn" class="header-action-btn-text">
+              Đăng nhập
+            </button>
+          </li>
+          <li>
+            <button id="header-register-btn" class="header-action-btn-text">
+              Đăng ký
+            </button>
+          </li>
+          <li>
+            <button
+              id="header-cart-btn"
+              class="header-action-btn-text"
+              onclick="window.location.href='cart.html'"
+            >
+              Giỏ hàng
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero">
+      <div class="container">
+        <div class="crumbs">Trang chủ / Bộ sưu tập / <b>Cung cấp bánh</b></div>
+        <h1 class="hero-title">Cung cấp bánh</h1>
+        <div class="hero-sub">
+          Tổng hợp các dòng bánh BBang House cung cấp cho sự kiện, sinh nhật,
+          tiệc trà…
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LAYOUT ===== -->
+    <div class="container layout">
+      <!-- Sidebar Filter -->
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-hd">Danh mục</div>
+          <div class="card-bd">
+            <div class="check">
+              <input type="checkbox" id="dm1" /><label for="dm1"
+                >Bánh kem</label
+              >
+            </div>
+            <div class="check">
+              <input type="checkbox" id="dm2" /><label for="dm2"
+                >Bánh su kem</label
+              >
+            </div>
+            <div class="check">
+              <input type="checkbox" id="dm3" /><label for="dm3"
+                >Bánh mặn</label
+              >
+            </div>
+            <div class="check">
+              <input type="checkbox" id="dm4" /><label for="dm4"
+                >Bánh ngọt</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">Giá</div>
+          <div class="card-bd">
+            <div class="price-row">
+              <input class="input" placeholder="Từ (₫)" />
+              <input class="input" placeholder="Đến (₫)" />
+            </div>
+            <div style="margin-top: 10px">
+              <button class="btn" style="width: 100%">Lọc giá</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">Tình trạng</div>
+          <div class="card-bd">
+            <div class="check">
+              <input type="checkbox" id="stock1" /><label for="stock1"
+                >Còn hàng</label
+              >
+            </div>
+            <div class="check">
+              <input type="checkbox" id="stock2" /><label for="stock2"
+                >Hết hàng</label
+              >
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main content: toolbar + grid -->
+      <section>
+        <div class="toolbar">
+          <div class="tool-left">Hiển thị 1–12 trong 48 sản phẩm</div>
+          <div class="sort">
+            <label for="sort">Sắp xếp:</label>
+            <select id="sort" class="select">
+              <option>Mặc định</option>
+              <option>Giá tăng dần</option>
+              <option>Giá giảm dần</option>
+              <option>Mới nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/post_5-02_b19ace18f38844ab9af3ec05708c5150_grande.png"
+                alt="Bánh kem"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM CUNG BẢO BÌNH</div>
+              <div class="price"><span class="now">228,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/z4807413749417_8145e3fa88f3dce129cdd4d12fe27006_d62abd9748a74c569b1d88cef91bc3be_grande.jpg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM CUNG BỌ CẠP</div>
+              <div class="price"><span class="now">125,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/dscf0187-1_ec13ef54bb3d454ebd7486f9ef60f130_grande.jpg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM CUNG CỰ GIẢI</div>
+              <div class="price">
+                <span class="now">280,000₫</span><span class="old">259,000₫</span
+                ><span class="sale">-20%</span>
+              </div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/banh_moi_7_602008f7ecba40b780b9e92730b0ccfd_grande.jpeg"
+                alt="Bánh kem"
+              />
+            </div>
+            
+            <div class="pd-body">
+              <div class="pd-title">
+                BÁNH KEM HÌNH MEME</div>
+              <div class="price"><span class="now">218,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/dscf4493-3_072864a45685455787d10af7935e9cdf_grande.jpg"
+                alt="Bánh kem"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM MEME</div>
+              <div class="price"><span class="now">200,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/post_60-02_c226a9acfa224188899f4256cf8c0eeb_grande.png"
+                alt="Bánh kem"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM MEME TỐT NGHIỆP</div>
+              <div class="price"><span class="now">270,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/trang_d781d3f0fed34a27b1cf987e846e465a_grande.jpeg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM 2D HÌNH THỎ</div>
+              <div class="price"><span class="now">250,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/ca_heo_b34bb87aa1ce469fb0033a014444d2b6_grande.jpg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">
+                BÁNH KEM HÌNH CÁ HEO</div>
+              <div class="price"><span class="now">330,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://cdn.hstatic.net/products/1000398438/post_7.11-11_72c13e919d244bf2955a8681f745f8af_grande.png"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM HÌNH CON ẾCH</div>
+              <div class="price"><span class="now">230,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/314439888_541196718014966_4754049474732726220_n_acbb1ec01e604695b36103b10ae462ec_grande.jpeg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM HOA MÀU XANH LÁ</div>
+              <div class="price"><span class="now">200,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/315590688_548313467303291_6493765986825001341_n_3c1e3dfd646f48d1a13248be6613f3ea_grande.jpeg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM TRÁI TIM MÀU ĐỎ</div>
+              <div class="price"><span class="now">355,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+          <article class="product">
+            <div class="thumb">
+              <img
+                src="https://product.hstatic.net/1000398438/product/caphe_e90297122d514f838d0b0a2076b998e0_grande.jpeg"
+                alt="Bánh"
+              />
+            </div>
+            <div class="pd-body">
+              <div class="pd-title">BÁNH KEM HOA MÀU HỒNG</div>
+              <div class="price"><span class="now">175,000₫</span></div>
+              <div class="cta">
+                <button class="btn">Mua ngay</button
+                ><button class="btn secondary">Xem nhanh</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="pagination">
+          <a class="page" href="#">1</a>
+          <a class="page active" href="#">2</a>
+          <a class="page" href="#">3</a>
+          <a class="page" href="#">4</a>
+          <a class="page" href="#">›</a>
+        </nav>
+      </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+      <div class="footer-container">
+        <!--Logo + Thông tin liên hệ -->
+        <div class="footer-column">
+          <img src="img/logo.png" alt="gió & bơ" class="logo" />
+          <ul class="contact-info">
+            <li>🏠 551 Sư Vạn Hạnh, P.13, Q.10, Tp. HCM</li>
+            <li>🏠 61 Nơ Trang Long, P.14, Q. Bình Thạnh</li>
+            <li>🏠 254 Xô Viết Nghệ Tĩnh, P.21, Q. Bình Thạnh</li>
+            <li>✉️ gioandbo@gmail.com</li>
+            <li>📞 (+84) 8 5588 5988</li>
+          </ul>
+        </div>
+
+        <!--Hỗ Trợ -->
+        <div class="footer-column">
+          <h3>Hỗ Trợ</h3>
+          <a href=""><button class="column--btn">Tìm Kiếm</button></a>
+          <a href=""><button class="column--btn">Giới Thiệu</button></a>
+          <a href=""><button>Chính Sách Đổi Trả</button></a>
+          <a href=""><button>Chính Sách Bảo Mật</button></a>
+          <a href=""><button>Điều Khoản Dịch Vụ</button></a>
+        </div>
+
+        <!--Giờ Mở Cửa -->
+        <div class="footer-column">
+          <h3>Giờ Mở Cửa</h3>
+          <p class="column--p"><strong>T2 - CN:</strong> 7h00 - 22h00</p>
+          <p class="column--p"><strong>Văn phòng:</strong> 8h00 - 18h00</p>
+        </div>
+
+        <!--Fanpage -->
+        <div class="footer-column">
+          <h3>Theo dõi:</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-facebook-messenger"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for Login/Register -->
+    <div
+      id="modal-overlay"
+      style="
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        justify-content: center;
+        align-items: center;
+      "
+    >
+      <div
+        id="modal-content"
+        style="
+          background: #fff;
+          padding: 32px 24px;
+          border-radius: 8px;
+          min-width: 320px;
+          position: relative;
+        "
+      >
+        <button
+          id="modal-close"
+          style="
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+          "
+        >
+          &times;
+        </button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Notification -->
+    <div
+      id="cart-notification"
+      style="
+        display: none;
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        background: #333;
+        color: #fff;
+        padding: 16px 24px;
+        border-radius: 8px;
+        z-index: 2000;
+        font-size: 16px;
+      "
+    >
+      Đã thêm vào giỏ hàng!
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer-overlay"></div>
+    <div id="cart-drawer">
+      <div class="cart-drawer-header">
+        <span>Giỏ hàng của bạn</span>
+        <button id="cart-drawer-close">&times;</button>
+      </div>
+      <div id="cart-drawer-items"></div>
+      <div class="cart-drawer-summary">
+        <span>Tổng cộng:</span>
+        <span id="cart-drawer-total">0đ</span>
+      </div>
+      <button class="cart-drawer-checkout-btn">Thanh toán</button>
+    </div>
+
+    <script>
+      // Modal logic
+      const modalOverlay = document.getElementById("modal-overlay");
+      const modalBody = document.getElementById("modal-body");
+      const modalClose = document.getElementById("modal-close");
+
+      function openModal(contentHtml) {
+        modalBody.innerHTML = contentHtml;
+        modalOverlay.style.display = "flex";
+      }
+      function closeModal() {
+        modalOverlay.style.display = "none";
+      }
+      modalClose.onclick = closeModal;
+      modalOverlay.onclick = function (e) {
+        if (e.target === modalOverlay) closeModal();
+      };
+
+      // Login/Register modal triggers
+      document.querySelectorAll(".account a").forEach((link) => {
+        link.onclick = function (e) {
+          e.preventDefault();
+          if (this.querySelector(".fa-right-from-bracket")) {
+            openModal(`
+        <h2>Đăng nhập</h2>
+        <input type="text" placeholder="Email" style="width:100%;margin-bottom:8px;padding:8px;">
+        <input type="password" placeholder="Mật khẩu" style="width:100%;margin-bottom:8px;padding:8px;">
+        <button style="width:100%;padding:8px 0;background:#f7b731;color:#fff;border:none;border-radius:4px;">Đăng nhập</button>
+      `);
+          } else if (this.querySelector(".fa-user")) {
+            openModal(`
+        <h2>Đăng ký</h2>
+        <input type="text" placeholder="Email" style="width:100%;margin-bottom:8px;padding:8px;">
+        <input type="password" placeholder="Mật khẩu" style="width:100%;margin-bottom:8px;padding:8px;">
+        <input type="password" placeholder="Nhập lại mật khẩu" style="width:100%;margin-bottom:8px;padding:8px;">
+        <button style="width:100%;padding:8px 0;background:#f7b731;color:#fff;border:none;border-radius:4px;">Đăng ký</button>
+      `);
+          }
+        };
+      });
+
+      // Header Login/Register buttons
+      document.getElementById("header-login-btn").onclick = function () {
+        openModal(`
+          <h2>Đăng nhập</h2>
+          <input type="text" placeholder="Email" style="width:100%;margin-bottom:8px;padding:8px;">
+          <input type="password" placeholder="Mật khẩu" style="width:100%;margin-bottom:8px;padding:8px;">
+          <button style="width:100%;padding:8px 0;background:#f7b731;color:#fff;border:none;border-radius:4px;">Đăng nhập</button>
+        `);
+      };
+      document.getElementById("header-register-btn").onclick = function () {
+        openModal(`
+          <h2>Đăng ký</h2>
+          <input type="text" placeholder="Email" style="width:100%;margin-bottom:8px;padding:8px;">
+          <input type="password" placeholder="Mật khẩu" style="width:100%;margin-bottom:8px;padding:8px;">
+          <input type="password" placeholder="Nhập lại mật khẩu" style="width:100%;margin-bottom:8px;padding:8px;">
+          <button style="width:100%;padding:8px 0;background:#f7b731;color:#fff;border:none;border-radius:4px;">Đăng ký</button>
+        `);
+      };
+
+      // Add to cart notification
+      document.querySelectorAll(".fa-bag-shopping").forEach((btn) => {
+        btn.parentElement.onclick = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const notify = document.getElementById("cart-notification");
+          notify.style.display = "block";
+          setTimeout(() => {
+            notify.style.display = "none";
+          }, 1500);
+        };
+      });
+
+      // Quick view modal
+      document.querySelectorAll(".fa-eye").forEach((btn) => {
+        btn.parentElement.onclick = function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          // Find product card
+          let card =
+            btn.closest(".grid__4-color") ||
+            btn.closest(".grid__3--floating-frame");
+          if (!card) return;
+          let img = card.querySelector("img");
+          let name = card.querySelector("h3")
+            ? card.querySelector("h3").innerText
+            : card.querySelector(".grid_3_text")
+            ? card.querySelector(".grid_3_text").innerText
+            : "";
+          let price = card.querySelector("p")
+            ? card.querySelector("p").innerText
+            : "";
+          openModal(`
+      <h2 style="margin-bottom:12px;">${name}</h2>
+      <img src="${
+        img ? img.src : ""
+      }" alt="" style="max-width:100%;margin-bottom:12px;">
+      <p style="font-size:18px;font-weight:bold;">${price}</p>
+      <button style="width:100%;padding:8px 0;background:#f7b731;color:#fff;border:none;border-radius:4px;margin-top:12px;">Thêm vào giỏ hàng</button>
+    `);
+        };
+      });
+      // Add to cart logic for grid__4-item-icon
+      document
+        .querySelectorAll(".grid__4-item-icon .fa-bag-shopping")
+        .forEach(function (icon) {
+          icon.parentElement.addEventListener("click", function (e) {
+            e.preventDefault();
+            const card = icon.closest(".grid__4-color");
+            const img = card.querySelector("img").src;
+            const name = card.querySelector("h3").innerText;
+            const priceText = card
+              .querySelector("p")
+              .innerText.replace(/[^\d]/g, "");
+            const price = parseInt(priceText, 10) || 0;
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+            // Check if already in cart
+            const idx = cart.findIndex((item) => item.name === name);
+            if (idx > -1) {
+              cart[idx].qty += 1;
+            } else {
+              cart.push({ img, name, price, qty: 1 });
+            }
+            localStorage.setItem("cart", JSON.stringify(cart));
+            // Show notification
+            let notify = document.getElementById("cart-notification");
+            if (!notify) {
+              notify = document.createElement("div");
+              notify.id = "cart-notification";
+              notify.style =
+                "position:fixed;bottom:32px;right:32px;background:#333;color:#fff;padding:16px 24px;border-radius:8px;z-index:2000;font-size:16px;";
+              document.body.appendChild(notify);
+            }
+            notify.textContent = "Đã thêm vào giỏ hàng!";
+            notify.style.display = "block";
+            setTimeout(() => {
+              notify.style.display = "none";
+            }, 1200);
+          });
+        });
+
+      // Add to cart logic for buy__products button
+      document.querySelectorAll(".buy__products").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          const card = btn.closest(".grid__3--floating-frame, .grid__4-color");
+          if (!card) return;
+          const img = card.querySelector("img")
+            ? card.querySelector("img").src
+            : "";
+          const name = card.querySelector(".grid_3_text, .grid__4-h3")
+            ? card.querySelector(".grid_3_text, .grid__4-h3").innerText
+            : "";
+          const priceText = card.querySelector(".cost__products, .grid__4-p")
+            ? card
+                .querySelector(".cost__products, .grid__4-p")
+                .innerText.replace(/[^\d]/g, "")
+            : "0";
+          const price = parseInt(priceText, 10) || 0;
+          let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+          const idx = cart.findIndex((item) => item.name === name);
+          if (idx > -1) {
+            cart[idx].qty += 1;
+          } else {
+            cart.push({ img, name, price, qty: 1 });
+          }
+          localStorage.setItem("cart", JSON.stringify(cart));
+          // Show notification
+          let notify = document.getElementById("cart-notification");
+          if (!notify) {
+            notify = document.createElement("div");
+            notify.id = "cart-notification";
+            notify.style =
+              "position:fixed;bottom:32px;right:32px;background:#333;color:#fff;padding:16px 24px;border-radius:8px;z-index:2000;font-size:16px;";
+            document.body.appendChild(notify);
+          }
+          notify.textContent = "Đã thêm vào giỏ hàng!";
+          notify.style.display = "block";
+          setTimeout(() => {
+            notify.style.display = "none";
+          }, 1200);
+        });
+      });
+
+      // Add to cart for "Mua ngay" button in product-list
+      document
+        .querySelectorAll(".product .btn:not(.secondary)")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            const product = btn.closest(".product");
+            const img = product.querySelector(".thumb img")?.src || "";
+            const name = product.querySelector(".pd-title")?.innerText || "";
+            const priceText =
+              product
+                .querySelector(".price .now")
+                ?.innerText.replace(/[^\d]/g, "") || "0";
+            const price = parseInt(priceText, 10) || 0;
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+            const idx = cart.findIndex((item) => item.name === name);
+            if (idx > -1) {
+              cart[idx].qty += 1;
+            } else {
+              cart.push({ img, name, price, qty: 1 });
+            }
+            localStorage.setItem("cart", JSON.stringify(cart));
+            // Show notification
+            let notify = document.getElementById("cart-notification");
+            if (!notify) {
+              notify = document.createElement("div");
+              notify.id = "cart-notification";
+              notify.style =
+                "position:fixed;bottom:32px;right:32px;background:#333;color:#fff;padding:16px 24px;border-radius:8px;z-index:2000;font-size:16px;";
+              document.body.appendChild(notify);
+            }
+            notify.textContent = "Đã thêm vào giỏ hàng!";
+            notify.style.display = "block";
+            setTimeout(() => {
+              notify.style.display = "none";
+            }, 1200);
+          });
+        });
+      // Cart Drawer Logic
+      function renderCartDrawer() {
+        const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        const cartItems = document.getElementById("cart-drawer-items");
+        const cartTotal = document.getElementById("cart-drawer-total");
+        if (cart.length === 0) {
+          cartItems.innerHTML =
+            "<p style='padding:16px 0;'>Giỏ hàng trống.</p>";
+          cartTotal.textContent = "0đ";
+          return;
+        }
+        let total = 0;
+        cartItems.innerHTML = cart
+          .map((item, idx) => {
+            total += item.price * item.qty;
+            return `
+      <div class="cart-drawer-item">
+        <img src="${item.img}" alt="${item.name}" />
+        <div>
+          <h4>${item.name}</h4>
+          <p>${item.price.toLocaleString()}đ x ${item.qty}</p>
+        </div>
+        <button onclick="removeCartDrawerItem(${idx})" class="cart-drawer-remove-btn">&times;</button>
+      </div>
+    `;
+          })
+          .join("");
+        cartTotal.textContent = total.toLocaleString() + "đ";
+      }
+      function removeCartDrawerItem(idx) {
+        let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        cart.splice(idx, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCartDrawer();
+      }
+      // Open/close drawer
+      document.getElementById("header-cart-btn").onclick = function (e) {
+        e.preventDefault();
+        renderCartDrawer();
+        document.getElementById("cart-drawer").classList.add("open");
+        document.getElementById("cart-drawer-overlay").classList.add("open");
+      };
+      document.getElementById("cart-drawer-close").onclick = function () {
+        document.getElementById("cart-drawer").classList.remove("open");
+        document.getElementById("cart-drawer-overlay").classList.remove("open");
+      };
+      document.getElementById("cart-drawer-overlay").onclick = function () {
+        document.getElementById("cart-drawer").classList.remove("open");
+        document.getElementById("cart-drawer-overlay").classList.remove("open");
+      };
+      // Expose removeCartDrawerItem globally
+      window.removeCartDrawerItem = removeCartDrawerItem;
+    </script>
+  </body>
+</html>
